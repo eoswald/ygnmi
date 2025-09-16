@@ -16,10 +16,21 @@
 SRC_TEST_NAME="ygnmi_test.go"
 TARGET_TEST_NAME="ygnmi_preferconfig_test.go"
 
+if [[ "$OSTYPE" == darwin* ]]; then
+    # On macOS, prefer GNU sed (install with 'brew install gnu-sed').
+    if ! command -v gsed >/dev/null 2>&1; then
+        echo "GNU sed (gsed) is required on macOS." >&2
+        exit 1
+    fi
+    sed_cmd="gsed"
+else
+    sed_cmd="sed"
+fi
+
 printf "// Code generated from ygnmi_test.go. DO NOT EDIT.\n\n" > "${TARGET_TEST_NAME}"
 cat "${SRC_TEST_NAME}" >> "${TARGET_TEST_NAME}"
-sed -i -e 's/exampleoc/exampleocconfig/g' "${TARGET_TEST_NAME}"
-sed -i -e 's/github.com\/openconfig\/ygnmi\/exampleocconfig/github.com\/openconfig\/ygnmi\/internal\/exampleocconfig/g' "${TARGET_TEST_NAME}"
-sed -i -e 's/^func Test/func TestPreferConfig/' "${TARGET_TEST_NAME}"
-sed -i -e 's/getSample/getSamplePreferConfig/' "${TARGET_TEST_NAME}"
+"$sed_cmd" -i'' -e 's/exampleoc/exampleocconfig/g' "${TARGET_TEST_NAME}"
+"$sed_cmd" -i'' -e 's/github.com\/openconfig\/ygnmi\/exampleocconfig/github.com\/openconfig\/ygnmi\/internal\/exampleocconfig/g' "${TARGET_TEST_NAME}"
+"$sed_cmd" -i'' -e 's/^func Test/func TestPreferConfig/' "${TARGET_TEST_NAME}"
+"$sed_cmd" -i'' -e 's/getSample/getSamplePreferConfig/' "${TARGET_TEST_NAME}"
 gofmt -w -s "${TARGET_TEST_NAME}"

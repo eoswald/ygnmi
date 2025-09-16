@@ -27,3 +27,17 @@ information on using pull requests.
 
 This project follows
 [Google's Open Source Community Guidelines](https://opensource.google/conduct/).
+
+## Submissions
+
+Before submitting a PR make sure you generate the new test files using the
+following command from the project root:
+```bash
+go generate ./...
+```
+
+If you're on macOS you need to have gnu-sed installed. You can get this from
+homebrew using:
+```bash
+brew install gnu-sed
+```
